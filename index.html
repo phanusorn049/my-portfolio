@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phanusorn Phosri | Programmer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            --accent-color: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.15);
+            --success-color: #10b981;
+            --dark-color: #0f172a;
+            --body-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #f1f5f9;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            background-color: var(--body-bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-top: 70px;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(241, 245, 249, 0.8);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-brand span {
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+            background: var(--accent-glow);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                overflow-x: auto;
+                white-space: nowrap;
+                max-width: 70%;
+                padding-bottom: 4px;
+            }
+            .nav-brand {
+                display: none;
+            }
+            .nav-container {
+                justify-content: center;
+            }
+        }
+
+        header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 80px 0 55px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 24px 24px;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px auto;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            object-fit: cover;
+            background-color: #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .profile-wrapper:hover .profile-img {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 6px;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header h2 {
+            font-size: 1.25rem;
+            color: #93c5fd;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .university-info {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .social-links a {
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.08);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-links a:hover {
+            color: white;
+            background: var(--accent-color);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            margin-top: 40px;
+            margin-bottom: 70px;
+        }
+
+        @media (min-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr 2.2fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03), 0 1px 3px rgba(15, 23, 42, 0.02);
+            border: 1px solid var(--border-color);
+            margin-bottom: 32px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .info-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-list i {
+            color: var(--accent-color);
+            background: var(--accent-glow);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .info-content {
+            flex: 1;
+            min-width: 0;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+        .info-content strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            letter-spacing: 0.05em;
+        }
+
+        .info-content span {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            font-weight: 500;
+            line-height: 1.5;
+            display: inline-block;
+        }
+
+        .skills-group-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 12px;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .skills-group-title:first-of-type { margin-top: 0; }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-badge {
+            background-color: #f1f5f9;
+            color: #475569;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid transparent;
+        }
+
+        .skill-badge:hover {
+            background-color: #e2e8f0;
+            color: var(--dark-color);
+            transform: translateY(-2px);
+        }
+
+        .skill-badge.highlight {
+            background-color: rgba(59, 130, 246, 0.06);
+            color: var(--accent-color);
+            border-color: rgba(59, 130, 246, 0.15);
+            font-weight: 600;
+        }
+        
+        .skill-badge.highlight:hover {
+            background-color: var(--accent-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+
+        .timeline-item {
+            border-left: 2px solid #e2e8f0;
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 5px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover::before {
+            background-color: var(--success-color);
+            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.2);
+        }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            background: var(--accent-glow);
+            padding: 2px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--dark-color);
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .project-item {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            font-weight: 700;
+            flex: 1;
+            min-width: 250px;
+            line-height: 1.4;
+        }
+
+        .project-tech {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            background-color: #f0fdf4;
+            color: #15803d;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            border: 1px solid #bbf7d0;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 18px;
+            font-weight: 400;
+        }
+
+        .project-subheading {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-top: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-details {
+            list-style-type: none;
+            padding-left: 2px;
+        }
+
+        .project-details li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .project-details li::before {
+            content: "→";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 2px;
+        }
+
+        .project-img-wrapper {
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            background-color: #f8fafc;
+        }
+
+        .project-mobile-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        @media (min-width: 640px) {
+            .project-mobile-layout {
+                grid-template-columns: 1.5fr 1fr;
+            }
+        }
+
+        .project-mobile-img-container {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 230px;
+            margin: 0 auto;
+            background-color: #f8fafc;
+        }
+
+        .project-screenshot {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .project-item:hover .project-screenshot {
+            transform: scale(1.03);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .cert-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .cert-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.01);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+        }
+
+        .cert-img-container {
+            width: 100%;
+            height: 180px;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cert-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cert-card:hover .cert-img {
+            transform: scale(1.04);
+        }
+
+        .cert-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cert-org-tag {
+            align-self: flex-start;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: rgba(59, 130, 246, 0.08);
+            color: var(--accent-color);
+            padding: 2px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .cert-card-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .cert-card-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: #94a3b8;
+            text-align: center;
+            padding: 35px 0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">&lt;PHANUSORN<span>.P</span> /&gt;</a>
+            <ul class="nav-menu">
+                <li><a href="#profile-section" class="nav-link"><i class="fa-solid fa-user"></i> ส่วนตัว</a></li>
+                <li><a href="#about-section" class="nav-link"><i class="fa-solid fa-address-card"></i> เกี่ยวกับฉัน</a></li>
+                <li><a href="#education-section" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> การศึกษา</a></li>
+                <li><a href="#project-section" class="nav-link"><i class="fa-solid fa-code"></i> ผลงาน</a></li>
+                <li><a href="#cert-section" class="nav-link"><i class="fa-solid fa-award"></i> เกียรติบัตร</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="container">
+            <div class="profile-wrapper">
+                <img src="pic1.png" alt="Phanusorn Phosri" class="profile-img" onerror="this.onerror=null; this.src='pic2.png';">
+            </div>
+            <h1>นายภานุสรณ์ โพธิ์ศรี</h1>
+            <h2>Computer Engineering & Programmer</h2>
+            <p class="university-info"><i class="fa-solid fa-graduation-cap"></i> มหาวิทยาลัยราชภัฏพิบูลสงคราม</p>
+            <div class="social-links">
+                <a href="https://github.com/phanusorn049" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linktr.ee/phanusornphosri032" target="_blank" title="Linktr.ee"><i class="fa-solid fa-link"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-layout">
+            
+            <aside>
+                <div class="card" id="profile-section">
+                    <h3 class="section-title">ข้อมูลส่วนตัว</h3>
+                    <ul class="info-list">
+                        <li>
+                            <i class="fa-solid fa-user"></i>
+                            <div class="info-content">
+                                <strong>ชื่อ</strong>
+                                <span>Phanusorn Phosri (ภานุสรณ์)</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-calendar"></i>
+                            <div class="info-content">
+                                <strong>เกิดวันที่</strong>
+                                <span>15 ธันวาคม 2547</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <div class="info-content">
+                                <strong>เบอร์โทร</strong>
+                                <span>090-270-6638</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <div class="info-content">
+                                <strong>Email</strong>
+                                <span>phanusornphosri032@gmail.com</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div class="info-content">
+                                <strong>ที่อยู่</strong>
+                                <span>142/2 ต.บ้านกร่าง อ.เมือง จ.พิษณุโลก</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 class="section-title">Hard Skills</h3>
+                    
+                    <h4 class="skills-group-title"><i class="fa-solid fa-code text-accent"></i> Programming</h4>
+                    <div class="skills-grid">
+                        <span class="skill-badge highlight"><i class="fa-brands fa-java"></i> Java</span>
+                        <span class="skill-badge highlight"><i class="fa-brands fa-php"></i> PHP</span>
+                        <span class="skill-badge highlight"><i class="fa-brands fa-js"></i> JavaScript</span>
+                        <span class="skill-badge">C++</span>
+                        <span class="skill-badge"><i class="fa-brands fa-html5"></i> HTML</span>
+                        <span class="skill-badge"><i class="fa-brands fa-css3-alt"></i> CSS</span>
+                    </div>
+
+                    <h4 class="skills-group-title"><i class="fa-solid fa-database"></i> Database</h4>
+                    <div class="skills-grid">
+                        <span class="skill-badge highlight">MySQL</span>
+                        <span class="skill-badge highlight"><i class="fa-solid fa-fire-flame-curved" style="color: #f5820d;"></i> Firebase</span>
+                        <span class="skill-badge">SQL Server</span>
+                    </div>
+
+                    <h4 class="skills-group-title"><i class="fa-solid fa-screwdriver-wrench"></i> Tools & Git</h4>
+                    <div class="skills-grid">
+                        <span class="skill-badge">VS Code</span>
+                        <span class="skill-badge"><i class="fa-brands fa-android" style="color: #3ddc84;"></i> Android Studio</span>
+                        <span class="skill-badge"><i class="fa-brands fa-git-alt" style="color: #f1502f;"></i> Git</span>
+                        <span class="skill-badge"><i class="fa-brands fa-github"></i> GitHub</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="section-title">Soft Skills</h3>
+                    <div class="skills-grid">
+                        <span class="skill-badge">Adaptability</span>
+                        <span class="skill-badge">Time Management</span>
+                        <span class="skill-badge">Responsibility</span>
+                        <span class="skill-badge">Fast Learner</span>
+                    </div>
+                </div>
+            </aside>
+
+            <main>
+                <div class="card" id="about-section">
+                    <h3 class="section-title">เกี่ยวกับฉัน</h3>
+                    <p style="text-indent: 30px; text-align: justify;">
+                        ปัจจุบันกำลังศึกษาระดับปริญญาตรี สาขาวิศวกรรมคอมพิวเตอร์ มีความสนใจด้านการพัฒนาซอฟต์แวร์ โดยเฉพาะการพัฒนา Web Application การวิเคราะห์และออกแบบระบบ รวมถึงการจัดการฐานข้อมูล มีประสบการณ์ในการพัฒนาโครงงานด้านระบบสารสนเทศและการวิเคราะห์ข้อมูล มุ่งมั่นพัฒนาทักษะด้านการออกแบบและพัฒนาซอฟต์แวร์ พร้อมเปิดรับการเรียนรู้เทคโนโลยีใหม่ ๆ เพื่อนำความรู้และประสบการณ์ไปประยุกต์ใช้ในการพัฒนาระบบขององค์กรผ่านการฝึกสหกิจศึกษา
+                    </p>
+                </div>
+
+                <div class="card" id="education-section">
+                    <h3 class="section-title">ประวัติการศึกษา</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">2566 - 2570</div>
+                        <div class="timeline-title">มหาวิทยาลัยราชภัฏพิบูลสงคราม</div>
+                        <p>ปริญญาตรี สาขาวิศวกรรมคอมพิวเตอร์ คณะเทคโนโลยีอุตสาหกรรม | <strong>GPA: 3.70</strong></p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">2560 - 2566</div>
+                        <div class="timeline-title">โรงเรียนพิษณุโลกพิทยาคม</div>
+                        <p style="margin-bottom: 4px;">มัธยมศึกษาตอนปลาย | <strong>GPAX: 3.20</strong></p>
+                        <p>มัธยมศึกษาตอนต้น | <strong>GPAX: 2.77</strong></p>
+                    </div>
+                </div>
+
+                <div class="card" id="project-section">
+                    <h3 class="section-title">Project Experience</h3>
+
+                    <div class="project-item">
+                        <div class="project-header">
+                            <div class="project-title">โครงงาน IoT แจ้งเตือนไฟไหม้ผ่าน Web Application (Safe Smoke)</div>
+                            <div class="project-tech">ESP32, Firebase RTC, HTML5/CSS3, JavaScript, Chart.js</div>
+                        </div>
+                        <p class="project-desc">ระบบตรวจจับกลุ่มควันและแจ้งเตือนภัยอัจฉริยะผ่านคลาวด์แบบ Real-time บูรณาการฮาร์ดแวร์ฝังตัวเข้ากับเว็บแอปพลิเคชัน</p>
+                        
+                        <div class="project-subheading"><i class="fa-solid fa-gears" style="color: var(--accent-color);"></i> การทำงานของระบบและฟีเจอร์เด่น:</div>
+                        <ul class="project-details">
+                            <li><strong>Hardware Integration:</strong> ใช้บอร์ดไมโครคอนโทรลเลอร์ ESP32 เชื่อมต่อรับส่งสัญญาณข้อมูลอะนาล็อกจากเซ็นเซอร์ตรวจจับแก๊ส CO และกลุ่มควันหนาแน่น (เซ็นเซอร์ซีรีส์ MQ-2 และ MQ-135)</li>
+                            <li><strong>Real-time Architecture:</strong> พัฒนาสถาปัตยกรรมสตรีมมิ่งข้อมูลเข้าสู่ Firebase Realtime Database เพื่อซิงค์ข้อมูลค่าสภาพอากาศและระดับความหนาแน่นควันส่งตรงไปยังหน้าจอมอนิเตอร์โดยมีความล่าช้า (Latency) ต่ำกว่า 1-2 วินาที</li>
+                            <li><strong>Dynamic Web Monitoring & Alert:</strong> ออกแบบ Web Interface หน้าแดชบอร์ดหลักด้วย JavaScript แสดงผลค่าผ่านเข็มไมล์วัดระดับ (Dynamic Needle Gauge) ที่เปลี่ยนสีและองศาตามความอันตราย พร้อมเชื่อมต่อ Web Notification API ส่งสัญญาณเสียงเตือนและสัญลักษณ์แจ้งเตือนฉุกเฉินบนเบราว์เซอร์ทันทีเมื่อค่าเกินมาตรฐาน (&gt; 80)</li>
+                            <li><strong>Data Throttling Mechanism:</strong> เขียนคำสั่งควบคุมฝั่ง Front-end ป้องกันการ Spam Notification โดยจำกัดรอบการยิงคำสั่งแจ้งเตือน (Throttling) ให้เว้นระยะเวลา 30 วินาทีต่อครั้ง เพื่อรักษาเสถียรภาพการทำงานของเครื่องลูกข่าย</li>
+                        </ul>
+                        <div class="project-img-wrapper">
+                            <img src="safe_smoke.png" alt="Safe Smoke IoT Web Application Dashboard" class="project-screenshot">
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-header">
+                            <div class="project-title">โครงงาน Store Management Application</div>
+                            <div class="project-tech">Android Studio, Java (OOP), Firebase Cloud Firestore, XML</div>
+                        </div>
+                        <p class="project-desc">แอปพลิเคชันสืบค้นและจัดการสถานะร้านค้าภายในโรงอาหารสถาบันการศึกษาเพื่ออำนวยความสะดวกแก่นักศึกษาและผู้ประกอบการ</p>
+                        
+                        <div class="project-mobile-layout">
+                            <div>
+                                <div class="project-subheading"><i class="fa-solid fa-gears" style="color: var(--accent-color);"></i> การทำงานของระบบและฟีเจอร์เด่น:</div>
+                                <ul class="project-details">
+                                    <li><strong>Modular Design Structure:</strong> พัฒนาตัวแอปพลิเคชันด้วยภาษา Java บน Android Studio ออกแบบแยกหน้าการทำงานหลักออกเป็น 5 Activities เพื่อการบริหารจัดการและบำรุงรักษาโค้ดที่ง่ายตามหลักการ OOP</li>
+                                    <li><strong>Role-Based Access Control (RBAC):</strong> พัฒนาระบบยืนยันตัวตน (Authentication) แยกสิทธิ์ผู้ใช้งานชัดเจน โดยกลุ่ม 'ผู้ใช้งานทั่วไป' สามารถค้นหา ดูเมนู และเช็คสถานะการเปิด-ปิดร้านได้ ส่วนกลุ่ม 'เจ้าของร้าน' จะได้รับสิทธิ์เข้าถึงแดชบอร์ดจัดการหลังบ้าน</li>
+                                    <li><strong>Cloud Firestore Operations:</strong> นำระบบ Database แบบ Cloud Firestore มาใช้จัดเก็บข้อมูลโครงสร้างร้านค้า รองรับการทำ CRUD Operations (สร้าง, อ่าน, แก้ไขสถานะเมนู, ปรับเวลาเปิด-ปิดร้าน) แบบเรียลไทม์ผ่าน Listener ทำงานลื่นไหล มีค่าเฉลี่ยในการอัปเดตข้อมูลปลายทางต่ำกว่า 0.8 วินาที</li>
+                                </ul>
+                            </div>
+                            <div class="project-mobile-img-container">
+                                <img src="app_store.png" alt="Store Management Android Application Interface" class="project-screenshot">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-header">
+                            <div class="project-title">โครงงาน Data Analysis Library</div>
+                            <div class="project-tech">PHP (MVC Concept), MySQL, Chart.js, HTML5/CSS3</div>
+                        </div>
+                        <p class="project-desc">ระบบห้องสมุดอัจฉริยะและแดชบอร์ดวิเคราะห์สถิติเพื่อแปลงข้อมูลธุรกรรมดิบให้เป็นข้อมูลเชิงลึก (Actionable Insights) สำหรับวางแผนเชิงรุก</p>
+                        
+                        <div class="project-subheading"><i class="fa-solid fa-gears" style="color: var(--accent-color);"></i> การทำงานของระบบและฟีเจอร์เด่น:</div>
+                        <ul class="project-details">
+                            <li><strong>Secure Relational Database:</strong> ออกแบบฐานข้อมูลเชิงสัมพันธ์ (Relational Database) บน MySQL พร้อมเพิ่มความปลอดภัยขั้นสูงในการเข้าถึงและจัดการข้อมูล ป้องกันช่องโหว่ SQL Injection 100% ผ่านกลไก Prepared Statements</li>
+                            <li><strong>Business Intelligence Dashboard:</strong> พัฒนาส่วนแสดงผลสถิติเชิงลึกด้วย Chart.js ประมวลผลลัพธ์อัตโนมัติออกเป็นกรามเปรียบเทียบ เช่น อัตราการยืมคืนหนังสือจำแนกตามหมวดหมู่, สถิติผู้ใช้บริการสูงสุด เพื่อช่วยวิเคราะห์พฤทีกรรมการอ่าน</li>
+                            <li><strong>Predictive Inventory & ROI Models:</strong> ออกแบบระบบหลังบ้านให้คำนวณ Financial ROI คาดการณ์ความคุ้มค่า และมีระบบ Predictive Inventory Alert แจ้งเตือนรายการหนังสือที่สุ่มเสี่ยงต่อการขาดแคลนบนชั้นวางล่วงหน้า พร้อมทั้งมีระบบ AI Suggestion จำลองการแนะนำและโปรโมทกลุ่มหมวดหนังสือที่มียอดการยืมใช้งานต่ำเพื่อกระตุ้นอัตราหมุนเวียนคลังหนังสือ</li>
+                            <li><strong>Data Export Functionality:</strong> พัฒนาระบบส่งออกรายงานสรุปสถิติ (Export Report) จากฐานข้อมูลออกมาเป็นไฟล์รูปแบบ CSV โดยจัดการโครงสร้าง Encoding แบบ UTF-8 BOM ป้องกันปัญหาตัวอักษรภาษาไทยแสดงผลเพี้ยนเมื่อนำไปเปิดใช้งานต่อใน Microsoft Excel</li>
+                        </ul>
+                        <div class="project-img-wrapper">
+                            <img src="dataanalysis.png" alt="Library Dashboard Analysis" class="project-screenshot">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="cert-section">
+                    <h3 class="section-title">Certifications</h3>
+                    <div class="cert-grid">
+                        
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="Fortinet(2026).jpg" alt="Fortinet FCF Certification" class="cert-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/eceff1/334155?text=Fortinet+Certificate';">
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-org-tag">Fortinet</span>
+                                <h4 class="cert-card-title">Fortinet Certified Fundamentals (FCF) - Cybersecurity</h4>
+                                <div class="cert-card-date"><i class="fa-regular fa-calendar-days"></i> Cybersecurity Fundamentals</div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="BasicCybersecurity.jpg" alt="NCSA Certification" class="cert-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/eceff1/334155?text=NCSA+Certificate';">
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-org-tag">NCSA Thailand</span>
+                                <h4 class="cert-card-title">Basic Cybersecurity</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ</p>
+                                <div class="cert-card-date"><i class="fa-regular fa-calendar-days"></i> 29 มกราคม 2569</div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="Data.jpg" alt="TDGA Certification" class="cert-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/eceff1/334155?text=TDGA+Certificate';">
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-org-tag">TDGA / DGA</span>
+                                <h4 class="cert-card-title">หลักการสร้างภาพข้อมูลและการออกแบบแดชบอร์ดอย่างมีประสิทธิภาพ (The Principle of Data Visualization and Dashboard Design)</h4>
+                                <div class="cert-card-date"><i class="fa-regular fa-calendar-days"></i> 21 กุมภาพันธ์ 2569</div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="IoT.jpg" alt="IoT ESP32 Certification" class="cert-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/eceff1/334155?text=IoT+ESP32+Certificate';">
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-org-tag">PSRU (CPE)</span>
+                                <h4 class="cert-card-title">การพัฒนา IoT ด้วย ESP32/ESP8266 และ Node-RED เพื่อการรับส่งข้อมูลผ่าน MQTT และการสร้าง Dashboard</h4>
+                                <div class="cert-card-date"><i class="fa-regular fa-calendar-days"></i> 28-29 มิถุนายน 2568</div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="PythonEssentials.jpg" alt="Cisco Certification" class="cert-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/eceff1/334155?text=Cisco+Certificate';">
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-org-tag">Cisco Academy</span>
+                                <h4 class="cert-card-title">Python Essentials 1[cite: 1]</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">Cisco Networking Academy[cite: 1]</p>
+                                <div class="cert-card-date"><i class="fa-regular fa-calendar-days"></i> 02 ธันวาคม 2568[cite: 1]</div>
+                            </div>
+                        </div>
+
+                        <div class="cert-card">
+                            <div class="cert-img-container">
+                                <img src="PSRUDigitalTest.jpg" alt="PSRU Digital Test Certification" class="cert-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/eceff1/334155?text=PSRU+Digital+Test';">
+                            </div>
+                            <div class="cert-body">
+                                <span class="cert-org-tag">PSRU Digital</span>
+                                <h4 class="cert-card-title">ผ่านการอบรมพัฒนาสมรรถนะและทักษะดิจิทัล PSRU Digital Test</h4>
+                                <div class="cert-card-date"><i class="fa-regular fa-calendar-days"></i> 28 มกราคม 2569</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Phanusorn Phosri. All Rights Reserved. | Computer Engineering Portfolio</p>
+        </div>
+    </footer>
+
+</body>
+</html>
